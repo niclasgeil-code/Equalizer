@@ -1,5 +1,6 @@
 name: Probelauf
 on: { push: { branches: ["app-test"] } }
+permissions: { contents: write }
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -13,6 +14,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - run: timeout 720 bash test.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: probelauf, path: out }
+      - if: always()
+        run: |
+          rm -f out/u-*.xml; mv out /tmp/out; git checkout -q --orphan app-test-ergebnis; git rm -rfq . ; mv /tmp/out out; git add out
+          git -c user.name=Test -c user.email=test@example.com commit -qm Ergebnis; git push -f origin app-test-ergebnis
