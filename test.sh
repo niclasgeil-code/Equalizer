@@ -1,9 +1,10 @@
 export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
 IMG="system-images;android-34;google_apis;x86_64"; mkdir -p out; P=de.mein.equalizer
 yes | sdkmanager "$IMG" emulator platform-tools > /dev/null
 echo no | avdmanager create avd -n t -k "$IMG" -d pixel_5
 emulator -avd t -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect > out/emu.txt 2>&1 &
-adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 3; done; sleep 15
+for i in $(seq 1 80); do [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ] && break; sleep 3; done; echo "boot $i"; tail -3 out/emu.txt; [ $i -lt 80 ] || exit 1; sleep 15
 shot(){ adb exec-out screencap -p > out/$1.png; }
 tap(){ # Text der Schaltflaeche
   adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb exec-out cat /sdcard/u.xml > out/u-$RANDOM.xml; adb exec-out cat /sdcard/u.xml > u.xml
