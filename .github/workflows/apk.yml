@@ -1,0 +1,21 @@
+name: APK bauen
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Schluessel einsetzen, falls hinterlegt
+        env: { KEY: "${{ secrets.SIGNING_KEY }}" }
+        run: if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > app/mein-equalizer.jks; fi
+      - run: chmod +x gradlew && ./gradlew --no-daemon assembleRelease
+      - run: cp app/build/outputs/apk/release/app-release.apk Mein-Equalizer.apk
+      - run: gh release create "v${{ github.run_number }}" Mein-Equalizer.apk --target "$GITHUB_SHA" --title "Mein Equalizer ${{ github.run_number }}" --notes "Mein-Equalizer.apk auf dem Handy herunterladen und antippen."
+        env: { GH_TOKEN: "${{ github.token }}" }

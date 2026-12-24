@@ -1,0 +1,22 @@
+plugins { id "com.android.application" }
+
+def ownKey = file("mein-equalizer.jks")
+
+android {
+    namespace "de.mein.equalizer"
+    compileSdk 35
+    defaultConfig {
+        applicationId "de.mein.equalizer"
+        minSdk 28
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    // Fester Schluessel, damit neue Versionen ueber die alte installiert werden koennen. Er gehoert nicht ins Repository.
+    signingConfigs {
+        own { storeFile ownKey; storePassword "equalizer"; keyAlias "equalizer"; keyPassword "equalizer" }
+    }
+    buildTypes { release { signingConfig ownKey.exists() ? signingConfigs.own : signingConfigs.debug; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
