@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         web = new WebView(this);
+        web.setBackgroundColor(0xFF0F0E0C);
         web.getSettings().setJavaScriptEnabled(true);
         web.setWebViewClient(new WebViewClient() {   // die Oberflaeche verlaesst nie die eigenen Dateien
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }

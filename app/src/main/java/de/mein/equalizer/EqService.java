@@ -292,7 +292,7 @@ public class EqService extends Service {
 
     private void foreground() {
         boolean run = playing(), music = !song.isEmpty();
-        Notification.Builder b = new Notification.Builder(this, "eq").setSmallIcon(R.drawable.ic_eq).setOngoing(true).setShowWhen(false)
+        Notification.Builder b = new Notification.Builder(this, "eq").setSmallIcon(R.drawable.ic_eq).setColor(0xFFD9B45B).setOngoing(true).setShowWhen(false)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setContentTitle(music ? title : "Equalizer an").setContentText(Store.name(this))
             .setContentIntent(PendingIntent.getActivity(this, 1, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));

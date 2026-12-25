@@ -1,9 +1,8 @@
 <resources>
-    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">#FF6426</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">#FFFFFF</item>
-        <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:windowBackground">@android:color/white</item>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#0F0E0C</item>
+        <item name="android:navigationBarColor">#0B0A08</item>
+        <item name="android:windowBackground">@drawable/ic_ground</item>
+        <item name="android:colorAccent">#D9B45B</item>
     </style>
 </resources>

@@ -5,42 +5,48 @@
 <title>Mein Equalizer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light dark;--bg:#f6f5f1;--ink:#161412;--soft:#5d5852;--line:#d9d6ce;--card:#fff;--field:#ff6426;--bar:#e64a0c;--on:#160d08}
-@media(prefers-color-scheme:dark){:root{--bg:#151413;--ink:#f3f0ea;--soft:#aaa39a;--line:#35322e;--card:#211f1d;--field:#ee5a20;--bar:#cc4108}}
+/* Schwarz und Gold wie an einem Gitarrenverstärker: genarbter Bezug, goldene Frontplatte, schwarze Knöpfe */
+:root{color-scheme:dark;--bg:#0f0e0c;--ink:#f4ead0;--soft:#b9ab8a;--line:#4a3d22;--card:#1a1815;--gold:#d9b45b;--on:#140f05;
+--plate:repeating-linear-gradient(0deg,#ffffff14 0 1px,#00000010 1px 3px),linear-gradient(102deg,#bd943f,#e6c878 28%,#cba44d 52%,#ecd28d 76%,#b98f39);
+--shine:linear-gradient(180deg,#f0d791,#cfa54a)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23211d18' surfaceScale='1.6'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:16px/1.45 system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;border:0;background:none;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
-h1,h2{margin:0;line-height:1.05;font-weight:700}
+h1,h2{margin:0;line-height:1.05;font-weight:700;color:var(--gold)}
 h2{font-size:21px}
 .w{max-width:860px;margin:auto;padding-inline:16px}
-main{padding-bottom:28px}
+main{flex:1 0 auto;padding-bottom:28px}
+.plate{position:relative;color:var(--on);border-radius:8px;border:1px solid #f7e6b4;box-shadow:0 0 0 3px #15110a,0 0 0 4px #7d602a,0 8px 18px #000a;background:var(--plate)}
+.plate :focus-visible{outline-color:var(--on)}
+.plate::before{content:"";position:absolute;inset:6px;pointer-events:none;--s:radial-gradient(circle,#0000 0 1px,#3b2c10 1px 1.6px,#8d6c2e 1.6px 4px,#3b2c10 4px 4.7px,#0000 5px);background:var(--s) 0 0/10px 10px,var(--s) 100% 0/10px 10px,var(--s) 0 100%/10px 10px,var(--s) 100% 100%/10px 10px;background-repeat:no-repeat}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.eq{background:var(--field);color:var(--on);padding-block:14px 16px}
-.eq :focus-visible{outline-color:var(--on)}
-.top{display:flex;align-items:center;gap:6px}
+.eq{padding-block:14px 18px}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:14px}
 .top h1{font-size:clamp(26px,7.4vw,36px);flex:1}
-.top button{padding:0 10px;border-radius:22px;font-weight:500}
-.top button:disabled{opacity:.4;cursor:default}
-#power{background:var(--on);color:#fff;min-width:64px}
-#power[aria-pressed=false]{background:none;color:var(--on);box-shadow:inset 0 0 0 2px var(--on)}
-.rack{position:relative;height:clamp(250px,43vh,400px);margin:10px -6px 0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));touch-action:none;user-select:none;-webkit-user-select:none}
+.top button{padding:0 10px;border-radius:8px;font-weight:500;color:var(--gold)}
+.top button:disabled{visibility:hidden}
+#power{display:flex;align-items:center;gap:9px;min-width:82px;padding:0 13px;color:var(--ink);font-weight:700;background:linear-gradient(#26221c,#0c0b09);box-shadow:inset 0 0 0 1.5px var(--gold)}
+#power::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 36% 32%,#ffd2c4,#ff3b1f 38%,#a30d00);box-shadow:0 0 10px 2px #ff3b1fa0}
+#power[aria-pressed=false]::before{background:radial-gradient(circle at 36% 32%,#7a4a43,#3d0f0a 50%,#240502);box-shadow:none}
+.eq .plate{padding:16px 6px 10px}
+.rack{position:relative;height:clamp(250px,42vh,400px);display:grid;grid-template-columns:repeat(10,minmax(0,1fr));touch-action:none;user-select:none;-webkit-user-select:none}
 .rack canvas{position:absolute;left:0;top:24px;width:100%;height:calc(100% - 48px);pointer-events:none}
 .f{position:relative;display:grid;grid-template-rows:24px 1fr 24px;text-align:center;cursor:ns-resize;border-radius:8px;outline-offset:-2px!important}
-.f b,.f i{font-size:13px;line-height:24px;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f b,.f i{font-size:13px;line-height:24px;font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .f b{font-weight:700}
 .t{position:relative;margin-block:15px}
-.t::before{content:"";position:absolute;left:50%;top:-9px;bottom:-9px;width:5px;margin-left:-2.5px;border-radius:3px;background:var(--on)}
-.c{position:absolute;left:50%;width:min(30px,88%);height:30px;transform:translate(-50%,-50%);border-radius:6px;background:linear-gradient(#fff 0 44%,var(--on) 44% 56%,#e2ddd4 56%);box-shadow:0 3px 0 #0005}
-.off .c{opacity:.55}
-.hint{margin:6px 0 0;font-size:14px}
+.t::before{content:"";position:absolute;left:50%;top:-9px;bottom:-9px;width:6px;margin-left:-3px;border-radius:3px;background:#0b0906;box-shadow:1px 1px 0 #fff5d699}
+.c{position:absolute;left:50%;width:min(28px,86%);height:32px;transform:translate(-50%,-50%);border-radius:5px;background:linear-gradient(#0000 44%,#f6dd94 44% 56%,#0000 56%),repeating-linear-gradient(#0000 0 3px,#0007 3px 4px),linear-gradient(#4a4339,#1b1814 45%,#0c0a08);box-shadow:inset 0 0 0 1px #0a0805,inset 0 2px 0 #8a7a5c,0 4px 5px #0008}
+.off .c{filter:grayscale(1) brightness(1.9)}
+.hint{margin:6px 10px 0;font-size:14px;text-align:center}
 </style>
 <main>
 <section class="eq"><div class="w">
@@ -50,22 +56,27 @@ main{padding-bottom:28px}
     <button id="flat">Null</button>
     <button id="power" aria-pressed="true" aria-label="Equalizer ein oder aus">An</button>
   </div>
-  <div class="rack" id="rack"><canvas id="cv" aria-hidden="true"></canvas></div>
-  <p class="hint">Regler ziehen, Doppeltippen setzt auf 0.</p>
+  <div class="plate">
+    <div class="rack" id="rack"><canvas id="cv" aria-hidden="true"></canvas></div>
+    <p class="hint">Regler ziehen, Doppeltippen setzt auf 0.</p>
+  </div>
 </div></section>
 
 <style>
-.pre{padding-top:20px}
+.pre,.mode,.set,.lib{padding-top:20px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.lnk{font-weight:700;padding:0 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--field)}
+.lnk{font-weight:700;padding:0 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 10px;margin-inline:-16px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;width:104px;padding:9px 11px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:left;font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip svg{display:block;width:100%;height:30px;margin-bottom:4px;fill:none;stroke:var(--field);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.chip{flex:none;width:104px;padding:9px 11px;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1px #6d5626;text-align:left;font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip svg{display:block;width:100%;height:30px;margin-bottom:4px;fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chip[aria-pressed=true]{background:var(--shine);color:var(--on);font-weight:700;box-shadow:none}
+.chip[aria-pressed=true] svg{stroke:var(--on)}
 .row{display:flex;gap:8px;margin:4px 0 8px}
-.row input{flex:1;height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:16px}
-.solid{background:var(--ink);color:var(--bg);border-radius:12px;padding:0 18px;font-weight:700}
+.row input{flex:1;height:46px;padding:0 14px;border-radius:8px;border:2px solid #6d5626;background:var(--card);font-size:16px}
+.solid{background:var(--shine);color:var(--on);border-radius:8px;padding:0 18px;font-weight:700}
+.note{color:var(--soft);font-size:14px;margin:12px 0 0;max-width:62ch}
+#msg{background:#3b130c;color:#ffe0d6;box-shadow:inset 0 0 0 1px #a8402b;padding:12px 14px;border-radius:8px;margin:12px 0 0}
 </style>
 <section class="w pre">
   <div class="head"><h2>Presets</h2><span><button class="lnk" id="del" hidden>Löschen</button> <button class="lnk" id="save">Speichern</button></span></div>
@@ -74,77 +85,70 @@ main{padding-bottom:28px}
 </section>
 
 <style>
-.mode{padding-top:14px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-radius:14px;background:var(--line);padding:4px;gap:4px}
-.seg button{border-radius:10px;padding:6px 4px;font-weight:500;font-size:15px;line-height:1.2}
-.seg button[aria-pressed=true]{background:var(--card);font-weight:700;box-shadow:0 1px 3px #0003}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-radius:10px;background:#080706;box-shadow:inset 0 0 0 1px #6d5626;padding:4px;gap:4px}
+.seg button{border-radius:7px;padding:6px 4px;font-weight:500;font-size:15px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--shine);color:var(--on);font-weight:700}
 </style>
 <section class="w mode">
   <h2>Wirkt auf</h2>
-  <div class="seg" id="seg"><button data-m="player">Nur hier</button><button data-m="apps">Erkannte Apps</button><button data-m="all">Alle Apps</button></div>
+  <div class="seg" id="seg"><button data-m="all">Alle Apps</button><button data-m="apps">Erkannte Apps</button><button data-m="player">Nur hier</button></div>
   <p class="note" id="mnote"></p>
+  <p id="msg" role="status" hidden></p>
 </section>
 
 <style>
-.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 32px;padding-top:14px}
-.s{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:52px}
-.s output{font-variant-numeric:tabular-nums;font-weight:700}
-.s small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
-.s input[type=range]{grid-column:1/-1}
-input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(var(--field) 0 0) 0/var(--p,0%) 100% no-repeat,var(--line)}
-input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(var(--field) 0 0) 0/var(--p,0%) 100% no-repeat,var(--line)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:var(--ink);border:0}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:0}
-input[type=range]:disabled{opacity:.45}
-.sw{width:54px;min-height:44px;position:relative}
-.sw::before{content:"";position:absolute;inset:7px 0;border-radius:15px;background:var(--line)}
-.sw::after{content:"";position:absolute;left:4px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--card);transition:transform .15s}
-.sw[aria-checked=true]::before{background:var(--field)}
-.sw[aria-checked=true]::after{transform:translateX(24px);background:#fff}
+.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 8px 14px;text-align:center}
+.s{display:grid;grid-template-rows:auto auto auto;justify-items:center;gap:4px;font-size:14px;font-weight:600}
+.s output{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k{width:88px;height:88px;border-radius:50%;touch-action:none;cursor:grab;position:relative}
+.k svg{display:block;width:100%;height:100%;overflow:visible}
+.sw{width:88px;height:88px;position:relative;display:grid;place-items:center}
+.sw::before{content:"";width:40px;height:66px;border-radius:7px;border:3px solid #0b0906;background:linear-gradient(#3a342b,#0d0b09 48%,#000 50%,#2a251e);box-shadow:0 0 0 1px #f7e6b4,0 4px 6px #0007}
+.sw::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:4px;margin:14px 0 0 -7px;border-radius:2px;background:#6e6351}
+.sw[aria-checked=true]::before{background:linear-gradient(#000,#1c1813 48%,#4a4236 50%,#17130e)}
+.sw[aria-checked=true]::after{margin-top:-19px;background:#ff4a2b;box-shadow:0 0 8px 1px #ff4a2bb0}
 </style>
 <section class="w set">
-  <div class="s"><span id="al">Schutz vor Verzerrung<small>Senkt die Lautstärke automatisch, wenn du anhebst</small></span><button class="sw" id="auto" role="switch" aria-checked="true" aria-labelledby="al"></button></div>
-  <div class="s"><label for="pre">Vorverstärker</label><output id="preO"></output><input type="range" id="pre" min="-18" max="6" step=".5"></div>
-  <div class="s"><label for="bal">Balance</label><output id="balO"></output><input type="range" id="bal" min="-100" max="100" step="5"></div>
+  <div class="plate panel">
+    <div class="s"><output id="preO"></output><div class="k" id="pre" role="slider" tabindex="0" aria-label="Vorverstärker" aria-valuemin="-18" aria-valuemax="6"></div><span>Vorverstärker</span></div>
+    <div class="s"><output id="balO"></output><div class="k" id="bal" role="slider" tabindex="0" aria-label="Balance" aria-valuemin="-100" aria-valuemax="100"></div><span>Balance</span></div>
+    <div class="s"><output id="autoO"></output><button class="sw" id="auto" role="switch" aria-checked="true" aria-label="Schutz vor Verzerrung"></button><span>Schutz</span></div>
+  </div>
+  <p class="note" id="pnote"></p>
 </section>
 
 <style>
-.lib{padding-top:22px}
 ul{list-style:none;margin:8px 0 0;padding:0}
 li{display:flex;align-items:center;border-top:1px solid var(--line)}
 li .go{flex:1;text-align:left;padding:12px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-li[aria-current=true] .go{font-weight:700}
-li[aria-current=true] .go::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--field);margin-right:10px}
+li[aria-current=true] .go{font-weight:700;color:var(--gold)}
+li[aria-current=true] .go::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:10px}
 li .x{width:44px;font-size:22px;color:var(--soft)}
-.note{color:var(--soft);font-size:14px;margin:12px 0 0;max-width:62ch}
-#msg{background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;margin:12px 0 0}
 </style>
 <section class="w lib">
-  <div class="head"><h2>Meine Musik</h2><button class="solid" id="add">Songs laden</button></div>
-  <p id="msg" role="status" hidden></p>
+  <div class="head"><h2>Eigene Dateien</h2><button class="solid" id="add">Songs laden</button></div>
   <ul id="list"></ul>
-  <p class="note" id="empty">Noch keine Songs. Tippe auf „Songs laden“ und wähle Musik von deinem Handy.</p>
+  <p class="note" id="empty">Nur für Musikdateien, die auf deinem Handy liegen. Für Spotify und andere Apps brauchst du das nicht.</p>
 </section>
 </main>
 
 <style>
-body{display:flex;flex-direction:column}
-main{flex:1 0 auto}
-.bar{position:sticky;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--line);padding-block:8px 8px}
+.bar{position:sticky;bottom:0;z-index:2;background:#0b0a08;border-top:3px solid var(--gold);padding-block:8px}
 .now{display:flex;justify-content:space-between;gap:12px;font-size:15px}
 .now b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .now span{flex:none;color:var(--soft);font-variant-numeric:tabular-nums}
-#seek{height:30px;display:block}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;display:block;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(var(--gold) 0 0) 0/var(--p,0%) 100% no-repeat,var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:var(--shine);border:0}
 .ctl{display:flex;justify-content:space-between;align-items:center;max-width:380px;margin:auto}
-.ctl button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;padding:0;position:relative}
+.ctl button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;padding:0}
 .ctl svg{width:24px;height:24px;fill:currentColor}
 .ctl .ln svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ctl .ln{color:var(--soft)}
-.ctl .ln[aria-pressed=true]{color:var(--on);background:var(--field)}
-#play{width:56px;height:56px;background:var(--ink);color:var(--bg)}
+.ctl .ln[aria-pressed=true]{color:var(--on);background:var(--gold)}
+#play{width:56px;height:56px;background:var(--shine);color:var(--on)}
 </style>
-<div class="bar"><div class="w">
+<div class="bar" id="bar" hidden><div class="w">
   <div class="now"><b id="title"></b><span id="time">0:00</span></div>
   <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position im Song">
   <div class="ctl">
@@ -214,12 +218,27 @@ $('del').onclick=()=>{S.own=S.own.filter(o=>!same(o.g,S.g));chips();show()};
 /* Einstellungen */
 const fill=r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');
 $('auto').onclick=()=>{if(S.auto)S.pre=Math.max(-18,preamp());S.auto=!S.auto;show()};
-$('pre').oninput=e=>{S.pre=+e.target.value;show()};
-$('bal').oninput=e=>{S.bal=+e.target.value;if(Math.abs(S.bal)<10)S.bal=0;show()};
+/* Drehknöpfe: hoch oder nach rechts ziehen dreht auf, Doppeltippen setzt auf 0 */
+const turn=(id,v)=>{const k=$(id),a=+k.getAttribute('aria-valuemin'),b=+k.getAttribute('aria-valuemax');k.querySelector('g').setAttribute('transform',`rotate(${-135+(v-a)/(b-a)*270} 50 50)`);k.setAttribute('aria-valuenow',v)};
+function knob(id,step,get,set){
+  const k=$(id),a=+k.getAttribute('aria-valuemin'),b=+k.getAttribute('aria-valuemax'),lim=v=>Math.max(a,Math.min(b,Math.round(v/step)*step));
+  k.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="'+id+'d" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#5a5144"/><stop offset=".45" stop-color="#1d1914"/><stop offset="1" stop-color="#050403"/></radialGradient><linearGradient id="'+id+'m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab4"/><stop offset=".5" stop-color="#cfa54a"/><stop offset="1" stop-color="#8f6b26"/></linearGradient></defs>'
+    +Array.from({length:11},(_,i)=>`<path d="M50 3v${i%5?6:9}" stroke="#140f05" stroke-width="${i%5?1.8:3}" transform="rotate(${-135+i*27} 50 50)"/>`).join('')
+    +`<ellipse cx="52" cy="56" rx="35" ry="34" fill="#0005"/><circle cx="50" cy="50" r="34" fill="url(#${id}d)"/><g>`
+    +Array.from({length:24},(_,i)=>`<path d="M50 16.500v5" stroke="#000" stroke-width="2.200" transform="rotate(${i*15} 50 50)"/>`).join('')
+    +`<path d="M50 17v13" stroke="#fff6da" stroke-width="4" stroke-linecap="round"/></g><circle cx="50" cy="50" r="18" fill="url(#${id}m)" stroke="#0b0906" stroke-width="1.500"/></svg>`;
+  let p=null,v0,last=0;
+  k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);held=true;p=[e.clientX,e.clientY];v0=get();e.preventDefault()};
+  k.onpointermove=e=>{if(!p)return;const v=lim(v0+(e.clientX-p[0]+p[1]-e.clientY)/170*(b-a));if(v!==get()){set(v);show()}};
+  k.onpointerup=k.onpointercancel=e=>{if(!p)return;const tap=Math.hypot(e.clientX-p[0],e.clientY-p[1])<6;p=null;held=false;if(tap&&e.timeStamp-last<350){set(0);last=0;show()}else last=tap?e.timeStamp:0};
+  k.onkeydown=e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();set(lim(get()+d*step));show()};
+}
+knob('pre',.5,preamp,v=>{S.pre=v;S.auto=false});   // wer selbst dreht, übernimmt vom Schutz
+knob('bal',5,()=>S.bal,v=>{S.bal=Math.abs(v)<10?0:v});
 $('seg').onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;show()}};
 function note(){
   const a=Z.apps||[];
-  $('mnote').textContent=S.mode==='all'?'Wirkt auf alles, was dein Handy abspielt. Nicht jedes Handy lässt das zu. Hörst du keinen Unterschied, nimm „Erkannte Apps“.'
+  $('mnote').textContent=S.mode==='all'?'Wirkt auf alles, was dein Handy abspielt, auch auf Spotify. Nicht jedes Handy lässt das zu. Hörst du keinen Unterschied, nimm „Erkannte Apps“.'
     :S.mode==='apps'?(a.length?'Erkannt: '+a.join(', ')+'.':'Noch keine App erkannt. Schließe zum Beispiel Spotify ganz und starte die Musik neu. Nicht jede App meldet sich.')
     :'Wirkt nur auf Songs, die du hier abspielst.';
 }
@@ -233,8 +252,11 @@ function paint(){
   document.querySelectorAll('.chip').forEach((c,i)=>{const m=!hit&&same(l[i][1],S.g);hit=hit||m;c.setAttribute('aria-pressed',m)});
   $('del').hidden=!S.own.some(o=>same(o.g,S.g));
   $('auto').setAttribute('aria-checked',S.auto);
-  const p=preamp();$('pre').disabled=S.auto;$('pre').value=p;$('preO').textContent=db(p)+' dB';fill($('pre'));
-  $('bal').value=S.bal;$('balO').textContent=S.bal?(S.bal<0?'Links ':'Rechts ')+Math.abs(S.bal)+' %':'Mitte';fill($('bal'));
+  const p=preamp();const bt=S.bal?(S.bal<0?'Links ':'Rechts ')+Math.abs(S.bal)+' %':'Mitte';
+  turn('pre',p);$('preO').textContent=db(p)+' dB';$('pre').setAttribute('aria-valuetext',db(p)+' Dezibel');
+  turn('bal',S.bal);$('balO').textContent=bt;$('bal').setAttribute('aria-valuetext',bt);
+  $('autoO').textContent=S.auto?'An':'Aus';
+  $('pnote').textContent=S.auto?'Der Schutz vor Verzerrung stellt den Vorverstärker automatisch leiser, wenn du anhebst. Drehst du selbst daran, geht er aus.':'Ohne Schutz stellst du den Vorverstärker selbst ein. Verzerrt der Klang, dreh ihn herunter.';
   $('shuf').setAttribute('aria-pressed',S.shuf);$('rep').setAttribute('aria-pressed',S.rep);
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
   note();draw();
@@ -249,18 +271,16 @@ function draw(){
   const y=d=>15+(MAX-d)/(2*MAX)*(h-30),g=S.on?S.g:S.g.map(()=>0),p=[[0,y(g[0])],...g.map((d,i)=>[(i+.5)*w/10,y(d)]),[w,y(g[9])]];
   const m=p.map((_,i)=>i&&i<p.length-1?(p[i+1][1]-p[i-1][1])/(p[i+1][0]-p[i-1][0]):0);
   const path=()=>{g2.beginPath();g2.moveTo(...p[0]);for(let i=1;i<p.length;i++){const [a,b]=p[i-1],[c,d]=p[i],k=(c-a)/3;g2.bezierCurveTo(a+k,b+m[i-1]*k,c-k,d-m[i]*k,c,d)}};
-  g2.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--bar');path();g2.lineTo(w,h);g2.lineTo(0,h);g2.fill();
-  g2.strokeStyle='#160d0855';g2.lineWidth=1;g2.setLineDash([3,5]);g2.beginPath();g2.moveTo(0,y(0));g2.lineTo(w,y(0));g2.stroke();g2.setLineDash([]);
-  g2.strokeStyle='#fff';g2.lineWidth=3;path();g2.stroke();
+  g2.strokeStyle='#140f0577';g2.lineWidth=1;g2.setLineDash([3,5]);g2.beginPath();g2.moveTo(0,y(0));g2.lineTo(w,y(0));g2.stroke();g2.setLineDash([]);
+  g2.strokeStyle='#5b3a06';g2.lineWidth=3;path();g2.stroke();
 }
 const ro=new ResizeObserver(draw);ro.observe(cv);
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
 
 /* Songs und Player: alles Hörbare macht der Dienst */
 const mm=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
 let raw='',seen='',drag=false;
 function list(){
-  $('empty').hidden=T.length>0;
+  $('empty').hidden=T.length>0;$('bar').hidden=!T.length;
   $('list').innerHTML=T.map((t,i)=>`<li data-i="${i}" aria-current="${t.u===Z.song}"><button class="go">${esc(t.n)}</button><button class="x" aria-label="${esc(t.n)} entfernen">×</button></li>`).join('');
 }
 $('list').onclick=e=>{
