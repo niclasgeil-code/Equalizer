@@ -1,0 +1,21 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{8b1f7b1 u0 de.mein.equalizer/.EqService}
+    intent={act=power cmp=de.mein.equalizer/.EqService}
+    packageName=de.mein.equalizer
+    processName=de.mein.equalizer
+    baseDir=/data/app/~~2x-4TW2kkUotrcpRCq3KsQ==/de.mein.equalizer-GBNCXD3ViknMbjFQNGibkA==/base.apk
+    dataDir=/data/user/0/de.mein.equalizer
+    app=ProcessRecord{2e70d61 5174:de.mein.equalizer/u0a192}
+    mAllowWhileInUsePermissionInFgsReason=PROC_STATE_TOP
+    allowUiJobScheduling=true
+    recentCallingPackage=de.mein.equalizer
+    recentCallingUid=10192
+    allowStartForeground=PROC_STATE_TOP
+    startForegroundCount=1
+    infoAllowStartForeground=[callingPackage: de.mein.equalizer; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=power flg=0x10000000 cmp=de.mein.equalizer/.EqService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=1 types=40000002 foregroundNoti=Notification(channel=eq shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0xffd9b45b actions=1 vis=PUBLIC)
+    createTime=-14s631ms startingBgTimeout=--
+    lastActivity=-14s630ms restartTime=-14s630ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
