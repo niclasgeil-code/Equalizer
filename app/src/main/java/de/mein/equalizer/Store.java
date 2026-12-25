@@ -10,7 +10,7 @@ import org.json.JSONObject;
 
 /** Einstellungen und Songliste. */
 final class Store {
-    private static final String START = "{\"g\":[4.5,3.5,2,-0.5,-1.5,-0.5,1.5,3,4,4],\"pre\":0,\"auto\":true,\"bal\":0,\"on\":true,\"own\":[],\"shuf\":false,\"rep\":false,\"mode\":\"player\"}";
+    private static final String START = "{\"g\":[4.5,3.5,2,-0.5,-1.5,-0.5,1.5,3,4,4],\"pre\":0,\"auto\":true,\"bal\":0,\"on\":true,\"own\":[],\"shuf\":false,\"rep\":false,\"mode\":\"all\"}";
     static volatile int rev = 1;   // steigt, wenn das Widget etwas aendert, damit die Oberflaeche neu liest
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("eq", Context.MODE_PRIVATE); }
