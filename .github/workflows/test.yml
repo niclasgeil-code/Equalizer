@@ -4,17 +4,28 @@ permissions: { contents: write }
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: ohne-ton, emu: "-gpu swiftshader_indirect -no-audio", vor: "true" }
+          - { n: nur-hier, emu: "-gpu swiftshader_indirect", vor: "sed -i -E 's/(mode..:..)all/\\1player/' app/src/main/java/de/mein/equalizer/Store.java" }
+          - { n: altes-design, emu: "-gpu swiftshader_indirect", vor: "git fetch -q --depth 1 origin tag v1 && git checkout FETCH_HEAD -- app/src/main/assets/index.html" }
+          - { n: andere-grafik, emu: "-gpu swangle_indirect", vor: "true" }
+    name: ${{ matrix.n }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
+      - run: ${{ matrix.vor }} && git diff --stat HEAD && grep -o 'mode[^,}]*' app/src/main/java/de/mein/equalizer/Store.java | head -1
       - run: ./gradlew --no-daemon -q assembleRelease
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - run: timeout 720 bash test.sh
-      - if: always()
+      - run: timeout 600 bash test.sh
+        env: { EMU: "${{ matrix.emu }}" }
+      - if: always() && matrix.n == 'andere-grafik'
         run: |
           rm -f out/u-*.xml; mv out /tmp/out; git checkout -q --orphan app-test-ergebnis; git rm -rfq . ; mv /tmp/out out; git add out
           git -c user.name=Test -c user.email=test@example.com commit -qm Ergebnis; git push -f origin app-test-ergebnis

@@ -3,7 +3,7 @@ export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
 IMG="system-images;android-34;google_apis;x86_64"; mkdir -p out; P=de.mein.equalizer
 yes | sdkmanager "$IMG" emulator platform-tools > /dev/null
 echo no | avdmanager create avd -n t -k "$IMG" -d pixel_5
-emulator -avd t -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect > out/emu.txt 2>&1 &
+emulator -avd t -no-window -no-snapshot -no-boot-anim ${EMU:--gpu swiftshader_indirect} > out/emu.txt 2>&1 &
 for i in $(seq 1 80); do [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ] && break; sleep 3; done; echo "boot $i"; tail -3 out/emu.txt; [ $i -lt 80 ] || exit 1; sleep 15
 alive(){ timeout 10 adb shell true 2>/dev/null || { echo "EMULATOR WEG vor $1"; tail -5 out/emu.txt; exit 1; }; }
 shot(){ alive $1; adb exec-out screencap -p > out/$1.png; }
